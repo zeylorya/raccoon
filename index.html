@@ -386,8 +386,9 @@ h1{
 .md code{font-family:var(--f-m);font-size:.86em;padding:.12em .4em;border-radius:6px;background:var(--glass-2)}
 .code{margin:.4em 0 .9em;border-radius:14px;overflow:hidden;background:rgba(0,0,0,.4);border:1px solid var(--line)}
 .code-h{display:flex;align-items:center;justify-content:space-between;padding:7px 8px 7px 14px;background:rgba(255,255,255,.05);font-family:var(--f-m);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
-.code .copy{padding:4px 10px;border-radius:8px;font-family:var(--f-m);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
-.code .copy:hover{background:var(--glass-2);color:var(--ink)}
+.cact{display:flex;gap:2px}
+.code .copy,.code .dl{padding:4px 10px;border-radius:8px;font-family:var(--f-m);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+.code .copy:hover,.code .dl:hover{background:var(--glass-2);color:var(--ink)}
 .code pre{margin:0;padding:12px 14px;overflow-x:auto}
 .code pre code{padding:0;background:none;font-size:.86rem;line-height:1.55}
 .msg.err .md{color:#ffb4b4}
@@ -1060,7 +1061,6 @@ body.ai-open .shell{opacity:0;pointer-events:none}
         <div class="ai-comp-r">
           <button class="icon-btn sm" id="aiAttach" type="button" aria-label="Attach an image" title="Attach an image"><svg viewBox="0 0 24 24"><path d="M20 11.5l-8 8a5 5 0 01-7-7l8.5-8.5a3.3 3.3 0 014.7 4.7L9.7 17.2a1.7 1.7 0 01-2.4-2.4L15 7"/></svg></button>
           <button class="icon-btn sm" id="aiShare" type="button" aria-label="Share your screen" title="Share your screen"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8 20h8M12 16.5V20"/></svg></button>
-          <button class="icon-btn sm" id="aiMiniOpen" type="button" aria-label="Open mini chat window" title="Open mini chat window"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2"/><rect x="11.5" y="11" width="7" height="5.5" rx="1"/></svg></button>
           <input type="file" id="aiFile" accept="image/*" multiple hidden>
           <div id="ddModel"></div><span class="sp"></span>
           <button class="go" id="aiSend" type="submit" aria-label="Send"></button>
@@ -2728,11 +2728,37 @@ function md(src){
     if(i%2){
       const nl=p.indexOf('\n');let lang='',code=p;
       if(nl>=0&&/^[\w+#.-]*$/.test(p.slice(0,nl).trim())){lang=p.slice(0,nl).trim();code=p.slice(nl+1)}
-      return `<div class="code"><div class="code-h"><span>${esc(lang||'code')}</span><button class="copy" type="button">Copy</button></div><pre><code>${esc(code.replace(/\n$/,''))}</code></pre></div>`;
+      return `<div class="code"><div class="code-h"><span>${esc(lang||'code')}</span><span class="cact"><button class="copy" type="button">Copy</button><button class="dl" type="button">Download</button></span></div><pre><code>${esc(code.replace(/\n$/,''))}</code></pre></div>`;
     }
     return blocks(p);
   }).join('');
 }
+
+/* --- downloads --- */
+const EXT={html:'html',htm:'html',css:'css',js:'js',javascript:'js',ts:'ts',typescript:'ts',jsx:'jsx',tsx:'tsx',json:'json',py:'py',python:'py',java:'java',c:'c',cpp:'cpp','c++':'cpp',cs:'cs',csharp:'cs',go:'go',rs:'rs',rust:'rs',rb:'rb',ruby:'rb',php:'php',sh:'sh',bash:'sh',shell:'sh',zsh:'sh',sql:'sql',md:'md',markdown:'md',xml:'xml',yaml:'yml',yml:'yml',toml:'toml',csv:'csv',svg:'svg',lua:'lua',kt:'kt',kotlin:'kt',swift:'swift',txt:'txt',text:'txt',ini:'ini',bat:'bat',powershell:'ps1',ps1:'ps1',r:'r',dart:'dart',vue:'vue',scss:'scss'};
+const MIME={html:'text/html',css:'text/css',js:'text/javascript',json:'application/json',svg:'image/svg+xml',csv:'text/csv',xml:'application/xml',md:'text/markdown'};
+function dlName(lang,code){
+  const first=(code.split('\n')[0]||'').slice(0,160);
+  const m=first.match(/(?:^|[\s:\/#*<!-])([\w][\w.-]{0,60}\.[A-Za-z0-9]{1,6})\s*(?:-->|\*\/)?\s*$/);
+  if(m&&/^(?:\/\/|#|<!--|\/\*|--|;|%)/.test(first.trim()))return m[1];
+  const ext=EXT[String(lang||'').toLowerCase()]||'txt';
+  return (ext==='html'?'index':ext==='py'?'script':ext==='md'?'notes':'file')+'.'+ext;
+}
+function saveFile(name,text,doc){
+  try{
+    const ext=(name.split('.').pop()||'txt').toLowerCase();
+    const blob=new Blob([text],{type:(MIME[ext]||'text/plain')+';charset=utf-8'});
+    const d=doc||document,a=d.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.style.display='none';
+    d.body.appendChild(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(a.href)},1500);
+    toast('Downloading '+name);
+  }catch(e){toast('Could not download that here. Use Copy instead.')}
+}
+function dlCode(btn){
+  const box=btn.closest('.code');if(!box)return;
+  const code=box.querySelector('code').textContent,lang=(box.querySelector('.code-h span')||{}).textContent||'';
+  saveFile(dlName(lang==='code'?'':lang,code),code,btn.ownerDocument);
+}
+function dlMsg(i,doc){const c=chatCur();const m=c&&c.msgs[+i];if(m&&m.t)saveFile('raccoon-reply.md',m.t,doc)}
 
 /* --- providers --- */
 const slugId=n=>String(n||'').toLowerCase().trim().replace(/[^a-z0-9.]+/g,'-').replace(/^-+|-+$/g,'');
@@ -2802,7 +2828,7 @@ const sysPrompt=m=>{
 
 /* --- rendering --- */
 const thinkHtml=mid=>{const m=MODELS.find(x=>x.id===mid)||curModel();
-  return `<span class="think">${LOGOS[m.logo]?`<img alt="" src="${svgUrl(LOGOS[m.logo])}">`:''}<span class="tt">Thinking</span><span class="dots"><i></i><i></i><i></i></span></span>`};
+  return `<span class="think"><span class="tt">Thinking</span><span class="dots"><i></i><i></i><i></i></span></span>`};
 const avatar=mid=>{const m=MODELS.find(x=>x.id===mid);return m&&LOGOS[m.logo]?`<span class="ai-av mlogo"><img alt="" src="${svgUrl(LOGOS[m.logo])}"></span>`:`<span class="ai-av">${mascot(themeKey(),null)}</span>`};
 const nearBottom=()=>aiScroll.scrollHeight-aiScroll.scrollTop-aiScroll.clientHeight<90;
 const toBottom=()=>{aiScroll.scrollTop=aiScroll.scrollHeight};
@@ -2817,7 +2843,7 @@ function msgHtml(m,i,last){
   if(m.r==='u'){const ims=m.im&&m.im.length?`<div class="ims">${m.im.map(u=>`<img alt="Attached image" draggable="false" src="${u}">`).join('')}</div>`:(m.ni?`<div class="ims"><span class="gone">${m.ni} image${m.ni>1?'s':''} (not kept after reload)</span></div>`:'');return `<div class="msg u"><div class="bub">${ims}${esc(m.t)}</div>${account?pfp(account.av,account.name,34):''}</div>`}
   if(false)return `<div class="msg u"><div class="bub">${esc(m.t)}</div>${account?pfp(account.av,account.name,34):''}</div>`;
   const body=m.t?md(m.t):thinkHtml(m.m);
-  const acts=m.t&&!(busy&&last)?`<div class="acts"><button type="button" data-act="copy" data-i="${i}">Copy</button>${last&&!busy?`<button type="button" data-act="regen">Try again</button>`:''}</div>`:'';
+  const acts=m.t&&!(busy&&last)?`<div class="acts"><button type="button" data-act="copy" data-i="${i}">Copy</button><button type="button" data-act="dl" data-i="${i}">Download</button>${last&&!busy?`<button type="button" data-act="regen">Try again</button>`:''}</div>`:'';
   return `<div class="msg a${m.e?' err':''}">${avatar(m.m)}<div class="body"><div class="md">${body}</div>${acts}</div></div>`;
 }
 function renderThread(){
@@ -2905,7 +2931,9 @@ aiThread.addEventListener('click',e=>{
   const chip=e.target.closest('.ai-chip');if(chip){send(chip.textContent);return}
   const cp=e.target.closest('.copy');
   if(cp){const t=cp.closest('.code').querySelector('code').textContent;copyText(t,cp);return}
+  const dl=e.target.closest('.dl');if(dl){dlCode(dl);return}
   const b=e.target.closest('[data-act]');if(!b)return;
+  if(b.dataset.act==='dl'){dlMsg(b.dataset.i);return}
   if(b.dataset.act==='acct')openAcct();
   else if(b.dataset.act==='copy'){const c=chatCur();const m=c&&c.msgs[+b.dataset.i];if(m)copyText(m.t,b)}
   else if(b.dataset.act==='regen'){const c=chatCur();if(c&&!busy&&c.msgs.length&&c.msgs[c.msgs.length-1].r==='a'){c.msgs.pop();respond(c)}}
@@ -3039,7 +3067,7 @@ armBtn($('#clearAI'),'Click again to confirm',()=>{
 
 /* --- images and screen capture --- */
 const pend=[];const MAXIM=4;
-const aiMiniBtn=$('#aiMiniOpen');const aiPend=$('#aiPend'),aiFile=$('#aiFile'),aiAttach=$('#aiAttach'),aiShare=$('#aiShare'),capBar=$('#capBar');
+const aiMiniBtn={classList:{add(){},remove(){}},addEventListener(){}};const aiPend=$('#aiPend'),aiFile=$('#aiFile'),aiAttach=$('#aiAttach'),aiShare=$('#aiShare'),capBar=$('#capBar');
 function renderPend(){
   const vis=curModel().vis;
   aiPend.innerHTML=pend.map((u,i)=>`<span class="pv"><img alt="Attached image ${i+1}" draggable="false" src="${u}"><button type="button" data-i="${i}" aria-label="Remove image"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span>`).join('')
@@ -3193,9 +3221,11 @@ function mountMini(w,mode,host){
       else if(a==='cap'){scrStream?capture():startShare('mini')}
       else if(a==='stopshare')stopShare();
       else if(a==='copy'){const c=chatCur();const m=c&&c.msgs[+b.dataset.i];if(m)copyText(m.t,b)}
+      else if(a==='dl')dlMsg(b.dataset.i,e.target.ownerDocument);
       else if(a==='regen'){const c=chatCur();if(c&&!busy&&c.msgs.length&&c.msgs[c.msgs.length-1].r==='a'){c.msgs.pop();respond(c)}}
       return}
     const cp=e.target.closest('.copy');if(cp){copyText(cp.closest('.code').querySelector('code').textContent,cp)}
+    const dl=e.target.closest('.dl');if(dl)dlCode(dl);
   });
   if(mode==='float'){
     const hd=q('.mc-h');let dr=null;
