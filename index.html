@@ -2660,7 +2660,7 @@ const PROV={
 /* RELAY: where relay.py is running. On localhost or an onrender.com address it is the page's own address.
    For a page hosted somewhere else (like GitHub Pages), put your Render address in RELAY_DEFAULT,
    for example 'https://raccoon.onrender.com'. Leave it empty to call the AI services directly. */
-const RELAY_DEFAULT='';
+const RELAY_DEFAULT='https://raccoon-0pp2.onrender.com';
 const RELAY=(()=>{let u='';try{u=localStorage.getItem('raccoon.relay')||''}catch(e){}u=(u||RELAY_DEFAULT).trim().replace(/\/+$/,'');
   if(/^https?:\/\//.test(u))return u;return LOCAL||/\.onrender\.com$/.test(location.hostname)?location.origin:''})();
 const baseFor=n=>RELAY?`${RELAY}/p/${n}/v1`:PROV[n].base;
