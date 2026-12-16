@@ -503,12 +503,7 @@ h1{
 .mu-meW{position:relative;justify-self:end}
 .mu-me{width:40px;height:40px;border-radius:50%;padding:0;overflow:hidden;border:1px solid var(--line);display:block}
 .mu-me:hover{border-color:rgba(var(--a1-rgb),.7)}
-.mu-menu{position:absolute;right:0;top:48px;z-index:6;min-width:190px;padding:6px;border-radius:16px;background:rgba(14,14,24,.96);border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.6);display:grid;gap:2px}
-.mu-menu button{text-align:left;padding:10px 12px;border-radius:10px;font-size:.92rem}
-.mu-menu button:hover{background:rgba(var(--a1-rgb),.16)}
-.mu-menu[hidden]{display:none}
 .mu-search input::placeholder,.mu-lib-s input::placeholder{color:var(--muted)}
-.mu-menu-n{padding:8px 12px 6px;font-size:.8rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:240px}
 .mu-body{display:grid;grid-template-columns:minmax(240px,300px) minmax(0,1fr) minmax(280px,340px);gap:8px;min-height:0}
 .mu-lib,.mu-main,.mu-right{min-height:0;border-radius:18px;background:rgba(10,10,18,.52);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 .mu-lib{display:flex;flex-direction:column;padding:14px 8px 8px}
@@ -645,24 +640,6 @@ h1{
 .heart:hover{color:var(--ink)}
 .heart[aria-pressed="true"]{color:var(--a1)}
 .heart[aria-pressed="true"] svg{fill:currentColor}
-.mu-gate{position:absolute;inset:0;z-index:8;display:grid;place-items:center;padding:20px;overflow:auto;background:rgba(7,7,13,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.mu-gate[hidden]{display:none}
-.mu-gate-c{width:min(520px,100%);padding:28px;border-radius:24px;background:rgba(14,14,24,.88);border:1px solid var(--line);box-shadow:0 30px 90px rgba(0,0,0,.6),0 0 70px rgba(var(--a1-rgb),.12);display:grid;gap:12px;justify-items:center;text-align:center}
-.mu-gate-m{width:76px;height:80px}
-.mu-gate-m svg{width:100%;height:100%;overflow:visible}
-.mu-gate h2{font-family:var(--f-d);font-size:1.7rem;margin:0;letter-spacing:-.03em}
-.mg-lead{color:var(--muted);margin:0;font-size:.95rem}
-#muGateBody{display:grid;gap:12px;width:100%;justify-items:center}
-.mg-steps{margin:0;padding:0;list-style:none;display:grid;gap:8px;text-align:left;width:100%;font-size:.88rem;color:var(--muted);counter-reset:s}
-.mg-steps li{padding-left:30px;position:relative;counter-increment:s}
-.mg-steps li::before{content:counter(s);position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:.76rem;font-weight:700;background:rgba(var(--a1-rgb),.2);color:var(--ink)}
-.mg-steps a{color:var(--a1);text-decoration:underline}
-.mg-steps code,.mg-uri{font-family:ui-monospace,monospace;font-size:.82rem;background:rgba(255,255,255,.08);padding:2px 6px;border-radius:6px;color:var(--ink);overflow-wrap:anywhere;user-select:text;-webkit-user-select:text}
-.mg-btn{padding:13px 22px;border-radius:99px;font-weight:700;background:linear-gradient(135deg,var(--a1),var(--a2));color:var(--on-a);box-shadow:0 0 26px rgba(var(--a1-rgb),.4)}
-.mg-link{color:var(--muted);font-size:.84rem;text-decoration:underline}
-.mg-in{width:100%;padding:12px 14px;border-radius:12px;background:var(--glass);border:1px solid var(--line);color:var(--ink);font:inherit;outline:0;user-select:text;-webkit-user-select:text}
-.mg-in:focus{border-color:rgba(var(--a1-rgb),.8)}
-.mg-warn{font-size:.84rem;color:#ffb4a6;margin:0}
 .mu-note{position:absolute;left:50%;bottom:104px;transform:translateX(-50%);z-index:7;max-width:min(560px,calc(100% - 24px));padding:10px 16px;border-radius:14px;background:rgba(20,16,30,.96);border:1px solid rgba(var(--a1-rgb),.5);font-size:.86rem;text-align:center}
 .mu-note[hidden]{display:none}
 @media (max-width:1100px){.mu-body{grid-template-columns:minmax(220px,260px) minmax(0,1fr)}.mu-right{display:none}
@@ -691,9 +668,6 @@ h1{
 .mode{color:var(--a2)!important}
 .bdg{font-style:normal;font-size:.64rem;letter-spacing:.04em;text-transform:uppercase;padding:1px 6px;margin-right:6px;border-radius:5px;border:1px solid var(--line);color:var(--muted);vertical-align:1px}
 .bdg.full{color:var(--a2);border-color:rgba(var(--a2-rgb),.5)}
-.mu-yt{position:absolute;right:14px;bottom:108px;width:min(320px,60vw);aspect-ratio:16/9;z-index:6;border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:0 14px 50px rgba(0,0,0,.6);background:#000;display:none}
-.mu-yt.show{display:block}
-.mu-yt iframe{width:100%;height:100%;display:block;border:0}
 
 .ai-note{margin:8px 0 0;text-align:center;color:var(--ink-3);font-size:.76rem}
 .m-ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:none;background:linear-gradient(135deg,var(--a1),var(--a2));color:var(--on-a)}
@@ -1178,20 +1152,11 @@ body.ai-open .shell{opacity:0;pointer-events:none}
       <button class="icon-btn" id="muHome" type="button" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8.5a.5.5 0 0 1-.5.5H15v-6H9v6H4.5a.5.5 0 0 1-.5-.5z"/></svg></button>
       <label class="mu-search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="muQ" type="text" placeholder="What do you want to play?" aria-label="Search music" autocomplete="off" spellcheck="false"></label>
     </div>
-    <div class="mu-meW"><button class="mu-me" id="muMe" type="button" aria-label="Account"></button>
-      <div class="mu-menu" id="muMenu" hidden>
-        <div class="mu-menu-n" id="muMenuN"></div>
-        <button type="button" id="muSet">Settings</button>
-        <button type="button" id="muOut">Sign in to YouTube Music</button>
-      </div></div>
+    <div class="mu-meW"><button class="mu-me" id="muMe" type="button" aria-label="Settings"></button></div>
   </header>
   <div class="mu-body">
     <aside class="mu-lib" aria-label="Your library">
       <div class="mu-lib-h"><svg viewBox="0 0 24 24"><path d="M5 4v16M10 4v16M15 5l4.5 14"/></svg><b>Your Library</b></div>
-      <div class="mu-chips" id="muChips" role="tablist">
-        <button type="button" class="on" data-lib="all">All</button>
-        <button type="button" data-lib="yt">YouTube Music</button>
-      </div>
       <label class="mu-lib-s"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="muLibQ" type="text" placeholder="Search in Your Library" aria-label="Filter your library" autocomplete="off"></label>
       <div class="mu-lib-l" id="muLibList"></div>
     </aside>
@@ -1217,15 +1182,6 @@ body.ai-open .shell{opacity:0;pointer-events:none}
       <input type="range" id="mbVol" min="0" max="100" value="70" aria-label="Volume">
     </div>
   </footer>
-  <div class="mu-gate" id="muGate" hidden>
-    <div class="mu-gate-c">
-      <div class="mu-gate-m" id="muGateM"></div>
-      <h2>Raccoon Music</h2>
-      <p class="mg-lead">Sign in to bring your YouTube Music playlists and liked songs into Raccoon. Audius and Deezer work without signing in.</p>
-      <div id="muGateBody"></div>
-    </div>
-  </div>
-  <div class="mu-yt" id="muYt"><div id="muYtP"></div></div>
   <div class="mu-note" id="muNote" hidden></div>
 </div>
 
@@ -3655,13 +3611,11 @@ DRX.test={S:()=>S,hist:()=>hist.length,hi:()=>hi,setTool};
 
 const MUX={};
 (function(){
-/* ================= Music: Audius (full tracks) + Deezer (catalog, previews) + optional YouTube Music sign-in ================= */
-const mu=$('#mu'),muMain=$('#muMain'),muRight=$('#muRight'),muGate=$('#muGate'),muNote=$('#muNote'),ytBox=$('#muYt');
-/* Paste a Google OAuth Client ID between the quotes and everyone only sees a Sign in button. */
-const YT_CID='';
+/* ================= Music: Audius (full tracks) + Deezer (catalog, previews) ================= */
+const mu=$('#mu'),muMain=$('#muMain'),muRight=$('#muRight'),muNote=$('#muNote');
 const MU_KEY='raccoon.mu';
 const AU='https://api.audius.co/v1',AU_APP='raccoon';
-const LRC_BASE=RELAY?RELAY+'/lrc':'https://lrclib.net';
+const LRC_BASE=LOCAL?location.origin+'/lrc':'https://lrclib.net';
 const MI={
   play:'<svg class="fl" viewBox="0 0 24 24"><path d="M8 5.2v13.6a.6.6 0 0 0 .9.5l10.8-6.8a.6.6 0 0 0 0-1L8.9 4.7a.6.6 0 0 0-.9.5z"/></svg>',
   pause:'<svg class="fl" viewBox="0 0 24 24"><rect x="6.5" y="5" width="4" height="14" rx="1"/><rect x="13.5" y="5" width="4" height="14" rx="1"/></svg>',
@@ -3669,11 +3623,10 @@ const MI={
   x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>',
   vol:'<svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4zM15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>',
   mute:'<svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4zM16 9.5l5 5M21 9.5l-5 5"/></svg>',
-  clock:'<svg class="fl" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor"/></svg>',
-  yt:'<svg class="fl" viewBox="0 0 24 24"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5 3z" stroke="none"/></svg>'
+  clock:'<svg class="fl" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor"/></svg>'
 };
 const MU={cfg:{},st:null,q:{list:[],i:0,hist:[]},shuffle:false,repeat:0,vol:70,panel:'now',nav:0,rows:[],lists:{},lc:new Map(),ly:null,
-  tick:0,scrollPause:0,seeking:false,view:{t:'home'},libQ:'',libTab:'all',ytpl:[],full:new Map(),info:new Map(),playId:0,errs:0,pos:0,previewSaid:false};
+  tick:0,scrollPause:0,seeking:false,view:{t:'home'},libQ:'',libTab:'all',full:new Map(),info:new Map(),playId:0,errs:0,pos:0,previewSaid:false};
 try{MU.cfg=JSON.parse(localStorage.getItem(MU_KEY)||'{}')||{}}catch(e){MU.cfg={}}
 if(!Array.isArray(MU.cfg.liked))MU.cfg.liked=[];
 if(!Array.isArray(MU.cfg.recent))MU.cfg.recent=[];
@@ -3683,10 +3636,8 @@ const fmt=ms=>{ms=Math.max(0,Math.round(ms/1000));return Math.floor(ms/60)+':'+S
 const cv=(u,cls)=>u?`<img class="cv ${cls||''}" src="${esc(u)}" alt="" loading="lazy" draggable="false" referrerpolicy="no-referrer">`:`<span class="cv ${cls||''}"></span>`;
 const artistsTxt=t=>(t.artists||[]).map(a=>a.name).filter(Boolean).join(', ');
 const key=t=>t.src+':'+t.id;
-const norm=s=>String(s||'').toLowerCase().normalize('NFKD').replace(/[^\x00-\x7f]/g,'').replace(/[^a-z0-9]+/g,'');
+const norm=s=>String(s||'').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'');
 const normT=s=>norm(String(s||'').replace(/[\(\[][^\)\]]*[\)\]]/g,'').replace(/\s-\s.*$/,''));
-const thumb=th=>th?((th.high||th.medium||th.standard||th.default||{}).url||''):'';
-const isoDur=s=>{const m=/^P(?:\d+D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$/.exec(s||'');return m?((+m[1]||0)*3600+(+m[2]||0)*60+(+m[3]||0))*1000:0};
 const slim=t=>({id:t.id,src:t.src,name:t.name,artists:t.artists,album:t.album,img:t.img,dur:t.dur,preview:t.preview});
 
 /* ---- normalizers ---- */
@@ -3694,7 +3645,6 @@ const auImg=o=>(o&&(o['480x480']||o['1000x1000']||o['150x150']))||'';
 const nAu=t=>t&&t.id&&t.user?{id:t.id,src:'au',name:t.title||'',artists:[{id:t.user.id,name:t.user.name||''}],album:{name:''},img:auImg(t.artwork),dur:(t.duration||0)*1000}:null;
 const nDz=(t,alb)=>{if(!t||!t.id||t.readable===false)return null;const a=t.album||alb||{};
   return{id:String(t.id),src:'dz',name:t.title_short||t.title||'',artists:[{id:t.artist&&t.artist.id?String(t.artist.id):'',name:(t.artist&&t.artist.name)||''}],album:{id:a.id?String(a.id):'',name:a.title||''},img:a.cover_big||a.cover_xl||a.cover_medium||'',dur:(t.duration||0)*1000,preview:t.preview||''}};
-const nYt=v=>v&&v.id&&v.snippet?{id:v.id,src:'yt',name:v.snippet.title||'',artists:[{id:'',name:(v.snippet.channelTitle||'').replace(/ - Topic$/,'')}],album:{name:''},img:thumb(v.snippet.thumbnails),dur:isoDur(v.contentDetails&&v.contentDetails.duration)}:null;
 const colAu=p=>({id:p.id,name:p.playlist_name||'',img:auImg(p.artwork),sub:'By '+((p.user&&p.user.name)||'Audius')});
 const colDzPl=p=>({id:String(p.id),name:p.title||'',img:p.picture_big||p.picture_medium||'',sub:'By '+((p.user&&p.user.name)||'Deezer')});
 const colDzAr=a=>({id:String(a.id),name:a.name||'',img:a.picture_big||a.picture_medium||'',sub:'Artist'});
@@ -3718,93 +3668,6 @@ function dz(path,q={}){
     document.head.appendChild(s);
   });
 }
-const ytTok=()=>{const y=MU.cfg.yt;return y&&y.a&&Date.now()<y.e?y.a:null};
-async function ytApi(path,q){
-  const t=ytTok();if(!t){const e=new Error('yt signed out');e.status=401;throw e}
-  const r=await fetch('https://www.googleapis.com/youtube/v3'+path+'?'+new URLSearchParams(q),{headers:{Authorization:'Bearer '+t}});
-  if(!r.ok){const e=new Error('youtube '+r.status);e.status=r.status;if(r.status===401)ytOut(true);throw e}
-  return r.json();
-}
-function ytFail(e){
-  if(e&&e.status===401)return;
-  if(e&&e.status===403)note('YouTube refused this. Check that YouTube Data API v3 is enabled for your Google project and that your account is added as a test user.');
-  else note('Could not reach YouTube. Check your connection.');
-}
-async function ytVideos(ids){
-  if(!ids.length)return[];
-  const d=await ytApi('/videos',{part:'snippet,contentDetails',id:ids.join(','),maxResults:'50'});
-  const by=new Map((d.items||[]).map(v=>[v.id,v]));
-  return ids.map(i=>nYt(by.get(i))).filter(Boolean);
-}
-async function ytItems(pid,liked){
-  if(liked){const r=await ytApi('/videos',{part:'snippet,contentDetails',myRating:'like',maxResults:'50'});return(r.items||[]).map(nYt).filter(Boolean)}
-  const r=await ytApi('/playlistItems',{part:'contentDetails',playlistId:pid,maxResults:'50'});
-  return ytVideos((r.items||[]).map(i=>i.contentDetails&&i.contentDetails.videoId).filter(Boolean));
-}
-
-/* ---- sign in to YouTube (Google sign-in, read-only) ---- */
-function loadGis(){return new Promise((ok,no)=>{
-  if(window.google&&google.accounts&&google.accounts.oauth2)return ok();
-  const s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;s.onload=ok;s.onerror=()=>no(new Error('gis'));document.head.appendChild(s)})}
-async function ytLogin(){
-  const cid=YT_CID||MU.cfg.ytcid;if(!cid){showGate();return}
-  if(!/^https?:$/.test(location.protocol)){showGate();return}
-  try{await loadGis()}catch(e){toast('Could not load Google sign-in.');return}
-  try{
-    const c=google.accounts.oauth2.initTokenClient({client_id:cid,scope:'https://www.googleapis.com/auth/youtube.readonly',
-      callback:async r=>{if(!r||r.error||!r.access_token){toast('YouTube sign-in was cancelled.');return}
-        MU.cfg.yt={a:r.access_token,e:Date.now()+Math.max(60,(+r.expires_in||3600)-60)*1000};muSave();await ytBoot()},
-      error_callback:()=>toast('YouTube sign-in was blocked or closed.')});
-    c.requestAccessToken();
-  }catch(e){toast('Could not start YouTube sign-in.')}
-}
-async function ytBoot(){
-  if(!ytTok()){meRender();libRender();return}
-  muGate.hidden=true;
-  try{
-    const c=await ytApi('/channels',{part:'snippet',mine:'true'});const sn=(c.items&&c.items[0]&&c.items[0].snippet)||{};
-    MU.cfg.yt.name=sn.title||'YouTube';MU.cfg.yt.img=thumb(sn.thumbnails);muSave();
-  }catch(e){ytFail(e);return}
-  try{const p=await ytApi('/playlists',{part:'snippet,contentDetails',mine:'true',maxResults:'50'});
-    MU.ytpl=(p.items||[]).map(x=>({id:x.id,name:x.snippet.title,img:thumb(x.snippet.thumbnails),n:x.contentDetails&&x.contentDetails.itemCount}))}catch(e){MU.ytpl=[]}
-  meRender();libRender();toast('Signed in to YouTube Music');
-  if(MU.view.t==='home')go({t:'home'});
-}
-function ytOut(expired){
-  MU.cfg.yt=null;MU.ytpl=[];muSave();
-  if(MU.st&&MU.st.eng==='yt'){stopAll();MU.st=null;barUpdate();rpRender()}
-  $('#muMenu').hidden=true;meRender();libRender();
-  if(expired)toast('YouTube session ended. Sign in again from the account menu.');
-  if(MU.view.t==='home'||/^yt/.test(MU.view.t)||MU.view.s==='yt')go({t:'home'});
-}
-function meRender(){
-  const y=MU.cfg.yt,b=$('#muMe');
-  b.innerHTML=y&&y.img?`<img src="${esc(y.img)}" alt="" style="width:100%;height:100%;object-fit:cover" referrerpolicy="no-referrer">`:
-    `<span class="pfp" style="--s:40px">${y&&y.name?esc(y.name.trim().charAt(0).toUpperCase()):'<svg viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.6-3.6 3.5-5.5 7-5.5s6.4 1.9 7 5.5"/></svg>'}</span>`;
-  $('#muMenuN').textContent=y&&y.name?y.name+' · YouTube Music':'Not signed in';
-  $('#muOut').textContent=y?'Sign out of YouTube Music':'Sign in to YouTube Music';
-}
-function showGate(){
-  muGate.hidden=false;const b=$('#muGateBody');
-  if(!/^https?:$/.test(location.protocol)){
-    b.innerHTML=`<p class="mg-lead">YouTube sign-in needs Raccoon to run from a web address, which the Claude app preview does not allow. Start the relay and open it in your browser.</p><span class="mg-uri">http://127.0.0.1:8787</span><button type="button" class="mg-link" id="mgBack">Back</button>`;
-    $('#mgBack').onclick=()=>{muGate.hidden=true};return;
-  }
-  const origin=location.origin;
-  b.innerHTML=`<ol class="mg-steps">
-      <li>Open <a href="https://console.cloud.google.com/apis/library/youtube.googleapis.com" target="_blank" rel="noopener noreferrer">Google Cloud</a>, pick or create a project, and turn on <b>YouTube Data API v3</b>.</li>
-      <li>Under <b>OAuth consent screen</b>, choose External and add your own Google account as a <b>test user</b>.</li>
-      <li>Under <b>Credentials</b>, create an <b>OAuth client ID</b> of type <b>Web application</b>. Add this as an <b>Authorized JavaScript origin</b>: <span class="mg-uri" id="mgUri">${esc(origin)}</span> <button type="button" class="mg-link" id="mgCopy">Copy</button></li>
-      <li>Paste the Client ID below. It is not secret and stays in this browser.</li>
-    </ol>
-    <input class="mg-in" id="mgCid" type="text" placeholder="Client ID (ends in .apps.googleusercontent.com)" autocomplete="off" spellcheck="false" value="${esc(MU.cfg.ytcid||'')}" aria-label="Google OAuth Client ID">
-    <button type="button" class="mg-btn" id="mgGo">Save and sign in</button>
-    <button type="button" class="mg-link" id="mgBack">Back</button>`;
-  $('#mgCopy').onclick=async()=>{try{await navigator.clipboard.writeText(origin);toast('Origin copied')}catch(e){toast('Select the address and copy it')}};
-  $('#mgGo').onclick=()=>{const v=$('#mgCid').value.trim();if(!/\.apps\.googleusercontent\.com$/i.test(v)){toast('A Client ID ends in .apps.googleusercontent.com');return}MU.cfg.ytcid=v;muSave();ytLogin()};
-  $('#mgCid').addEventListener('keydown',e=>{if(e.key==='Enter')$('#mgGo').click()});
-  $('#mgBack').onclick=()=>{muGate.hidden=true};
-}
 function note(msg,keep){muNote.textContent=msg;muNote.hidden=!msg;clearTimeout(note.t);if(msg&&!keep)note.t=setTimeout(()=>{muNote.hidden=true},6000)}
 
 /* ---- library (liked + recent are stored in this browser) ---- */
@@ -3817,23 +3680,17 @@ function toggleLike(t){
 }
 function addRecent(t){MU.cfg.recent=[slim(t)].concat(MU.cfg.recent.filter(x=>key(x)!==key(t))).slice(0,40);muSave()}
 function libRender(){
-  const q=MU.libQ.toLowerCase(),tab=MU.libTab,out=[],cur=MU.view,y=MU.cfg.yt;
-  const on=(t,s,id)=>cur.t===t&&(cur.s||'')===(s||'')&&(cur.id||'')===(id||'')?' on':'';
-  if(tab==='all'){
-    if(!q||'liked songs'.includes(q))out.push(`<button type="button" class="lrow${on('liked')}" data-go="liked::"><span class="cv liked">${MI.heart.replace('<svg','<svg class="fl"')}</span><span class="t"><b>Liked Songs</b><small>Playlist • ${MU.cfg.liked.length} songs</small></span></button>`);
-    if(!q||'recently played'.includes(q))out.push(`<button type="button" class="lrow${on('recent')}" data-go="recent::"><span class="cv liked">${MI.clock}</span><span class="t"><b>Recently played</b><small>${MU.cfg.recent.length} songs</small></span></button>`);
-  }
-  if(y){
-    if(!q||'liked videos'.includes(q))out.push(`<button type="button" class="lrow${on('ytliked')}" data-go="ytliked::"><span class="cv liked">${MI.yt}</span><span class="t"><b>Liked on YouTube</b><small>YouTube Music</small></span></button>`);
-    MU.ytpl.forEach(p=>{if(q&&!p.name.toLowerCase().includes(q))return;out.push(`<button type="button" class="lrow${on('playlist','yt',p.id)}" data-go="playlist:yt:${esc(p.id)}">${cv(p.img)}<span class="t"><b>${esc(p.name)}</b><small>Playlist • YouTube Music</small></span></button>`)});
-  }else out.push(`<button type="button" class="lrow" data-act="ytconnect"><span class="cv liked">${MI.yt}</span><span class="t"><b>Sign in to YouTube Music</b><small>Bring your playlists and likes</small></span></button>`);
+  const q=MU.libQ.toLowerCase(),out=[],cur=MU.view;
+  const on=t=>cur.t===t?' on':'';
+  if(!q||'liked songs'.includes(q))out.push(`<button type="button" class="lrow${on('liked')}" data-go="liked::"><span class="cv liked">${MI.heart.replace('<svg','<svg class="fl"')}</span><span class="t"><b>Liked Songs</b><small>Playlist • ${MU.cfg.liked.length} songs</small></span></button>`);
+  if(!q||'recently played'.includes(q))out.push(`<button type="button" class="lrow${on('recent')}" data-go="recent::"><span class="cv liked">${MI.clock}</span><span class="t"><b>Recently played</b><small>${MU.cfg.recent.length} songs</small></span></button>`);
   $('#muLibList').innerHTML=out.join('')||'<div class="mu-ph">Nothing here yet.</div>';
 }
 
 /* ---- navigation + views ---- */
 function go(v){
   MU.view=v;libRender();const n=++MU.nav;muMain.scrollTop=0;
-  const f={home:vHome,search:vSearch,playlist:vPlaylist,album:vAlbum,artist:vArtist,liked:vLiked,recent:vRecent,ytliked:vYtLiked}[v.t];
+  const f={home:vHome,search:vSearch,playlist:vPlaylist,album:vAlbum,artist:vArtist,liked:vLiked,recent:vRecent}[v.t];
   muMain.innerHTML='<div class="mu-ph">Loading…</div>';
   Promise.resolve(f(v,n)).catch(e=>{if(n===MU.nav){muMain.innerHTML='<div class="mu-ph">Could not load this. Try again in a moment.</div>'}});
 }
@@ -3850,15 +3707,13 @@ function hero(kind,title,sub,img,round){return`<div class="mu-hero">${cv(img,rou
 const bigplay=(first)=>`<div class="mu-acts"><button type="button" class="bigplay" data-trk="${first?esc(key(first)):''}" data-src="rows" aria-label="Play">${MI.play}</button></div>`;
 
 async function vHome(v,n){
-  const y=MU.cfg.yt;
   const R=await Promise.allSettled([au('/tracks/trending',{limit:20,time:'week'}),au('/playlists/trending',{limit:12,time:'week'}),dz('/chart/0/tracks',{limit:20}),dz('/chart/0/artists',{limit:12}),dz('/chart/0/albums',{limit:12})]);
   if(!live(n))return;
   const aT=(ok(R[0])||[]).map(nAu).filter(Boolean),aP=(ok(R[1])||[]).map(colAu),dT=lst(ok(R[2])).map(t=>nDz(t)).filter(Boolean),dA=lst(ok(R[3])).map(colDzAr),dB=lst(ok(R[4])).map(colDzAl);
   MU.lists={recent:MU.cfg.recent,au:aT,dz:dT};
   const h=new Date().getHours(),g=h<5?'Good night':h<12?'Good morning':h<18?'Good afternoon':'Good evening';
-  let html=`<div class="mu-greet">${g}${y&&y.name?', '+esc(y.name.split(' ')[0]):''}</div>`;
+  let html=`<div class="mu-greet">${g}</div>`;
   html+=sec('Recently played',MU.cfg.recent.slice(0,12).map(t=>tcard(t,'recent')).join(''));
-  if(y&&MU.ytpl.length)html+=sec('Your YouTube Music playlists',MU.ytpl.slice(0,12).map(p=>card('playlist','yt',{id:p.id,name:p.name,img:p.img,sub:(p.n||0)+' songs'})).join(''));
   html+=sec('Trending on Audius',aT.map(t=>tcard(t,'au')).join(''),'Full-length songs from independent artists');
   html+=sec('Audius playlists',aP.map(p=>card('playlist','au',p)).join(''));
   html+=sec('Top songs on Deezer',dT.map(t=>tcard(t,'dz')).join(''),'30-second previews. A full version plays when the song is also on Audius.');
@@ -3870,20 +3725,19 @@ async function vHome(v,n){
 let sTimer=0;
 async function vSearch(v,n){
   const q=(v.q||'').trim(),f=v.f||'all';
-  const chips=`<div class="mu-chips mu-srcs" role="tablist">${[['all','All'],['au','Audius'],['dz','Deezer']].concat(MU.cfg.yt?[['yt','YouTube']]:[]).map(([k,l])=>`<button type="button" data-f="${k}" class="${f===k?'on':''}">${l}</button>`).join('')}</div>`;
+  const chips=`<div class="mu-chips mu-srcs" role="tablist">${[['all','All'],['au','Audius'],['dz','Deezer']].map(([k,l])=>`<button type="button" data-f="${k}" class="${f===k?'on':''}">${l}</button>`).join('')}</div>`;
   if(!q){muMain.innerHTML='<div class="mu-ph">Search for songs, artists, albums and playlists.</div>';return}
   const want=s=>f==='all'||f===s;
   const R=await Promise.allSettled([
     want('au')?au('/tracks/search',{query:q,limit:12}):null,want('au')?au('/users/search',{query:q,limit:6}):null,want('au')?au('/playlists/search',{query:q,limit:6}):null,
     want('dz')?dz('/search',{q,limit:12}):null,want('dz')?dz('/search/artist',{q,limit:6}):null,want('dz')?dz('/search/album',{q,limit:6}):null,want('dz')?dz('/search/playlist',{q,limit:6}):null,
-    want('yt')&&MU.cfg.yt?ytApi('/search',{part:'snippet',q,type:'video',videoCategoryId:'10',videoEmbeddable:'true',maxResults:'10'}).then(r=>ytVideos((r.items||[]).map(i=>i.id&&i.id.videoId).filter(Boolean))):null]);
+    ]);
   if(!live(n))return;
   const aT=(ok(R[0])||[]).map(nAu).filter(Boolean),aU=(ok(R[1])||[]).map(colAuAr),aP=(ok(R[2])||[]).map(colAu);
   const dT=lst(ok(R[3])).map(t=>nDz(t)).filter(Boolean),dA=lst(ok(R[4])).map(colDzAr),dB=lst(ok(R[5])).map(colDzAl),dP=lst(ok(R[6])).map(colDzPl);
-  const yT=ok(R[7])||[];
-  MU.rows=[].concat(aT,dT,yT);let off=0;
+  MU.rows=[].concat(aT,dT);let off=0;
   const list=(title,arr,sub)=>{if(!arr.length)return'';const h=`<h2 class="mu-h2">${title}</h2>${sub?`<div class="mu-sub">${sub}</div>`:''}<div class="tl">${arr.map((t,i)=>trow(t,off+i)).join('')}</div>`;off+=arr.length;return h};
-  let html=chips+list('Songs on Audius',aT,'Full length')+list('Songs on Deezer',dT,'30-second previews')+list('Songs on YouTube',yT)
+  let html=chips+list('Songs on Audius',aT,'Full length')+list('Songs on Deezer',dT,'30-second previews')
     +sec('Artists',aU.map(a=>card('artist','au',a)).join('')+dA.map(a=>card('artist','dz',a)).join(''))
     +sec('Albums',dB.map(a=>card('album','dz',a)).join(''))+sec('Playlists',aP.map(p=>card('playlist','au',p)).join('')+dP.map(p=>card('playlist','dz',p)).join(''));
   if(!MU.rows.length&&html===chips)html+=`<div class="mu-ph">No results for “${esc(q)}”.</div>`;
@@ -3893,7 +3747,6 @@ async function vPlaylist(v,n){
   let title='',sub='',img='',tr=[];
   if(v.s==='au'){const [p,t]=await Promise.all([au('/playlists/'+encodeURIComponent(v.id)),au('/playlists/'+encodeURIComponent(v.id)+'/tracks')]);const pl=(Array.isArray(p)?p[0]:p)||{};tr=(t||[]).map(nAu).filter(Boolean);title=pl.playlist_name||'Playlist';img=auImg(pl.artwork);sub=esc((pl.user&&pl.user.name)||'Audius')+' • '+tr.length+' songs'}
   else if(v.s==='dz'){const p=await dz('/playlist/'+encodeURIComponent(v.id));tr=((p.tracks&&p.tracks.data)||[]).map(t=>nDz(t)).filter(Boolean);title=p.title||'Playlist';img=p.picture_big||'';sub=esc((p.creator&&p.creator.name)||'Deezer')+' • '+tr.length+' songs'}
-  else{const info=MU.ytpl.find(x=>x.id===v.id)||{};tr=await ytItems(v.id);title=info.name||'Playlist';img=info.img||'';sub='YouTube Music • '+tr.length+' songs'}
   if(!live(n))return;MU.rows=tr;
   muMain.innerHTML=hero('Playlist',title,sub,img)+bigplay(tr[0])+`<div class="tl">${tr.map((t,i)=>trow(t,i)).join('')||'<div class="mu-ph">This playlist is empty.</div>'}</div>`;
 }
@@ -3919,13 +3772,11 @@ function vLiked(v,n){const tr=MU.cfg.liked;MU.rows=tr;
   muMain.innerHTML=hero('Playlist','Liked Songs',tr.length+' songs saved in this browser',null)+bigplay(tr[0])+`<div class="tl">${tr.map((t,i)=>trow(t,i)).join('')||'<div class="mu-ph">Tap the heart on a song to save it here.</div>'}</div>`}
 function vRecent(v,n){const tr=MU.cfg.recent;MU.rows=tr;
   muMain.innerHTML=hero('Playlist','Recently played',tr.length+' songs',null)+bigplay(tr[0])+`<div class="tl">${tr.map((t,i)=>trow(t,i)).join('')||'<div class="mu-ph">Songs you play will show up here.</div>'}</div>`}
-async function vYtLiked(v,n){const tr=await ytItems('',true);if(!live(n))return;MU.rows=tr;
-  muMain.innerHTML=hero('Playlist','Liked on YouTube',tr.length+' songs • YouTube Music',null)+bigplay(tr[0])+`<div class="tl">${tr.map((t,i)=>trow(t,i)).join('')||'<div class="mu-ph">Nothing liked yet.</div>'}</div>`}
 async function ctxTracks(kind,src,id){
   if(kind==='playlist'){
     if(src==='au')return((await au('/playlists/'+encodeURIComponent(id)+'/tracks'))||[]).map(nAu).filter(Boolean);
     if(src==='dz'){const p=await dz('/playlist/'+encodeURIComponent(id));return((p.tracks&&p.tracks.data)||[]).map(t=>nDz(t)).filter(Boolean)}
-    return ytItems(id);
+    return[];
   }
   if(kind==='album'){const a=await dz('/album/'+encodeURIComponent(id));return((a.tracks&&a.tracks.data)||[]).map(t=>nDz(t,a)).filter(Boolean)}
   if(kind==='artist'){
@@ -3940,29 +3791,9 @@ async function playCtx(s){
   catch(e){note('Could not load that. Try again in a moment.')}
 }
 
-/* ---- playback engine: one audio element for Audius and Deezer, the YouTube player for YouTube ---- */
+/* ---- playback engine: one audio element for Audius and Deezer ---- */
 const aud=new Audio();aud.preload='auto';
-let ytp=null;
-function ytEnsure(){
-  return new Promise((res,rej)=>{
-    if(ytp&&ytp.loadVideoById)return res(ytp);
-    const make=()=>{try{const pv={playsinline:1,rel:0,modestbranding:1};if(/^https?:$/.test(location.protocol))pv.origin=location.origin;
-      ytp=new YT.Player('muYtP',{width:'100%',height:'100%',playerVars:pv,events:{onReady:()=>{try{ytp.setVolume(MU.vol)}catch(e){}res(ytp)},onStateChange:ytState,onError:ytErr}})}catch(e){rej(e)}};
-    if(window.YT&&YT.Player)make();
-    else{const prev=window.onYouTubeIframeAPIReady;window.onYouTubeIframeAPIReady=()=>{if(prev)prev();make()};
-      if(!document.getElementById('ytApi')){const s=document.createElement('script');s.id='ytApi';s.src='https://www.youtube.com/iframe_api';s.onerror=()=>rej(new Error('yt api'));document.head.appendChild(s)}}
-    setTimeout(()=>rej(new Error('yt timeout')),15000);
-  });
-}
-function ytState(e){
-  const s=MU.st;if(!s||s.eng!=='yt')return;const c=e.data;
-  if(c===1||c===3){s.paused=false;MU.errs=0;try{const d=ytp.getDuration();if(d)s.duration=d*1000}catch(x){}}
-  else if(c===2)s.paused=true;
-  else if(c===0){advance(false);return}
-  barUpdate();
-}
-function ytErr(){note('YouTube would not play that video. Skipping.');skipSoon()}
-function stopAll(){try{aud.pause()}catch(e){}try{if(ytp&&ytp.pauseVideo)ytp.pauseVideo()}catch(e){}}
+function stopAll(){try{aud.pause()}catch(e){}}
 let skipT=0;
 function skipSoon(){clearTimeout(skipT);if(++MU.errs>4){note('Playback keeps failing. Check your connection.');MU.errs=0;if(MU.st){MU.st.paused=true;barUpdate()}return}skipT=setTimeout(()=>advance(true),700)}
 const auStream=id=>`${AU}/tracks/${encodeURIComponent(id)}/stream?app_name=${AU_APP}`;
@@ -3978,14 +3809,10 @@ async function fullFor(t){
 }
 async function startTrack(t){
   const id=++MU.playId;stopAll();clearTimeout(skipT);
-  MU.st={t,uri:key(t),id:t.id,name:t.name,artists:t.artists,album:t.album||{},img:t.img,duration:t.dur||0,paused:false,eng:t.src==='yt'?'yt':'audio',mode:'',position:0,at:performance.now()};
+  MU.st={t,uri:key(t),id:t.id,name:t.name,artists:t.artists,album:t.album||{},img:t.img,duration:t.dur||0,paused:false,eng:'audio',mode:'',position:0,at:performance.now()};
   addRecent(t);onTrack();barUpdate();
   try{
-    if(t.src==='yt'){
-      ytBox.classList.add('show');MU.st.mode='YouTube';barUpdate();
-      const p=await ytEnsure();if(id!==MU.playId)return;p.loadVideoById(t.id);try{p.setVolume(MU.vol)}catch(e){}
-    }else{
-      ytBox.classList.remove('show');
+    {
       let url='';
       if(t.src==='au'){url=auStream(t.id);MU.st.mode='Full track · Audius'}
       else{
@@ -4011,16 +3838,16 @@ aud.addEventListener('loadedmetadata',()=>{if(MU.st&&MU.st.eng==='audio'&&isFini
 aud.addEventListener('ended',()=>advance(false));
 aud.addEventListener('error',()=>{if(MU.st&&MU.st.eng==='audio'&&aud.getAttribute('src')){note('That track could not be loaded. Skipping.');skipSoon()}});
 function playList(list,i){const l=list.slice(0,300);if(!l.length)return;const idx=Math.max(0,Math.min(i,l.length-1));MU.q={list:l,i:idx,hist:[]};startTrack(l[idx])}
-function curPos(){const s=MU.st;if(!s)return 0;try{return s.eng==='yt'?(ytp&&ytp.getCurrentTime?ytp.getCurrentTime()*1000:0):aud.currentTime*1000}catch(e){return 0}}
+function curPos(){return MU.st?aud.currentTime*1000:0}
 function curDur(){const s=MU.st;return s?s.duration||0:0}
-function seekTo(ms){const s=MU.st;if(!s)return;try{if(s.eng==='yt')ytp.seekTo(ms/1000,true);else aud.currentTime=ms/1000}catch(e){}}
+function seekTo(ms){if(!MU.st)return;try{aud.currentTime=ms/1000}catch(e){}}
 function togglePlay(){
   const s=MU.st;if(!s){note('Pick a song to start playing.');return}
-  try{if(s.eng==='yt'){s.paused?ytp.playVideo():ytp.pauseVideo()}else{s.paused?aud.play().catch(()=>{}):aud.pause()}}catch(e){}
+  try{s.paused?aud.play().catch(()=>{}):aud.pause()}catch(e){}
 }
 function advance(manual){
   const q=MU.q;if(!q.list.length)return;
-  if(!manual&&MU.repeat===2){seekTo(0);if(MU.st&&MU.st.eng==='yt'){try{ytp.playVideo()}catch(e){}}else aud.play().catch(()=>{});return}
+  if(!manual&&MU.repeat===2){seekTo(0);aud.play().catch(()=>{});return}
   let i;
   if(MU.shuffle&&q.list.length>1){do{i=Math.floor(Math.random()*q.list.length)}while(i===q.i)}else i=q.i+1;
   if(i>=q.list.length){if(MU.repeat===1||MU.shuffle)i=0;else{stopAll();if(MU.st){MU.st.paused=true;barUpdate()}return}}
@@ -4030,7 +3857,7 @@ function prevTrack(){
   if(curPos()>3000){seekTo(0);return}
   const q=MU.q;if(!q.list.length)return;let i=q.hist.length?q.hist.pop():q.i-1;if(i<0)i=0;q.i=i;startTrack(q.list[i]);
 }
-function setVol(v){MU.vol=v;MU.cfg.vol=v;muSave();aud.volume=v/100;try{if(ytp&&ytp.setVolume)ytp.setVolume(v)}catch(e){}}
+function setVol(v){MU.vol=v;MU.cfg.vol=v;muSave();aud.volume=v/100}
 
 /* ---- bottom bar + ticking ---- */
 function barUpdate(){
@@ -4051,7 +3878,6 @@ const setP=(el,v)=>{el.value=v;const mx=+el.max||100;el.style.setProperty('--p',
 function tickFn(){
   const s=MU.st;if(!s)return;
   const pos=curPos(),dur=curDur();MU.pos=pos;
-  if(dur&&s.eng==='yt'&&!$('#mbT1').dataset.k){}
   if(!MU.seeking){setP($('#mbSeek'),dur?Math.min(1000,Math.round(pos/dur*1000)):0);$('#mbT0').textContent=fmt(pos);$('#mbT1').textContent=fmt(dur)}
   lyTick(pos);
 }
@@ -4072,7 +3898,6 @@ function parseLrc(t){
 function lyQuery(s){
   let n=s.name||'',a=(s.artists[0]||{}).name||'';
   n=n.replace(/\s*[\(\[][^\)\]]*(official|video|audio|lyric|visuali[sz]er|remaster|hd|4k|prod\.?|feat\.?|ft\.?)[^\)\]]*[\)\]]/ig,'');
-  if(s.t.src==='yt'&&/\s-\s/.test(n)){const p=n.split(/\s+-\s+/);a=p[0];n=p.slice(1).join(' - ')}
   return{n:n.trim(),a:a.trim()};
 }
 async function lyFetch(s){
@@ -4161,14 +3986,13 @@ function openMu(from){
   muOpener=from||null;mu.classList.add('open');mu.setAttribute('aria-hidden','false');try{shell.inert=true}catch(e){}
   document.body.classList.add('ai-open');muMascots();
   clearInterval(MU.tick);MU.tick=setInterval(tickFn,250);
-  meRender();libRender();barUpdate();rpRender();
-  if(!MU.opened){MU.opened=true;go({t:'home'});if(ytTok())ytBoot()}
+  libRender();barUpdate();rpRender();
+  if(!MU.opened){MU.opened=true;go({t:'home'})}
 }
 function closeMu(){
   mu.classList.remove('open','rp-open');mu.setAttribute('aria-hidden','true');document.body.classList.remove('ai-open');
-  try{shell.inert=false}catch(e){}$('#muMenu').hidden=true;muGate.hidden=true;clearInterval(MU.tick);
-  if(MU.st&&MU.st.eng==='yt'&&!MU.st.paused){try{ytp.pauseVideo()}catch(e){}toast('Paused. YouTube videos play only while Music is open.')}
-  else if(MU.st&&!MU.st.paused)toast('Music keeps playing. Open Music to control it.');
+  try{shell.inert=false}catch(e){}clearInterval(MU.tick);
+  if(MU.st&&!MU.st.paused)toast('Music keeps playing. Open Music to control it.');
   if(muOpener)muOpener.focus();
 }
 $('#tileMu').addEventListener('click',e=>openMu(e.currentTarget));
@@ -4176,15 +4000,11 @@ $('#muExit').addEventListener('click',closeMu);
 $('#muHome').addEventListener('click',()=>{$('#muQ').value='';go({t:'home'})});
 $('#muQ').addEventListener('input',e=>{clearTimeout(sTimer);const q=e.target.value;sTimer=setTimeout(()=>go({t:'search',q,f:MU.view.t==='search'?MU.view.f:'all'}),420)});
 $('#muQ').addEventListener('keydown',e=>{if(e.key==='Enter'){clearTimeout(sTimer);go({t:'search',q:e.target.value,f:MU.view.t==='search'?MU.view.f:'all'})}});
-$('#muMe').addEventListener('click',()=>{const m=$('#muMenu');m.hidden=!m.hidden});
-$('#muSet').addEventListener('click',e=>{$('#muMenu').hidden=true;openM(e.currentTarget)});
-$('#muOut').addEventListener('click',()=>{$('#muMenu').hidden=true;if(MU.cfg.yt)ytOut(false);else ytLogin()});
-$('#muChips').addEventListener('click',e=>{const b=e.target.closest('[data-lib]');if(!b)return;MU.libTab=b.dataset.lib;$$('#muChips button').forEach(x=>x.classList.toggle('on',x===b));libRender()});
+$('#muMe').addEventListener('click',e=>openM(e.currentTarget));
 $('#muLibQ').addEventListener('input',e=>{MU.libQ=e.target.value;libRender()});
 function nav(e){
   const t=e.target;
   const f=t.closest('[data-f]');if(f&&muMain.contains(f)){go({t:'search',q:$('#muQ').value,f:f.dataset.f});return}
-  const act=t.closest('[data-act="ytconnect"]');if(act){ytLogin();return}
   const g=t.closest('[data-go]');
   const c=t.closest('[data-ctx]');if(c){e.stopPropagation();playCtx(c.dataset.ctx);return}
   const k=t.closest('[data-trk]');
@@ -4224,20 +4044,16 @@ volEl.addEventListener('input',()=>{setVol(+volEl.value);setP(volEl,MU.vol);$('#
 $('#mbVolI').addEventListener('click',()=>{if(MU.vol){MU.pre=MU.vol;setVol(0)}else setVol(MU.pre||70);setP(volEl,MU.vol);$('#mbVolI').innerHTML=MU.vol?MI.vol:MI.mute});
 addEventListener('keydown',e=>{
   if(e.key!=='Escape'||e.defaultPrevented||!mu.classList.contains('open')||modal.classList.contains('open'))return;
-  if(!muGate.hidden){muGate.hidden=true;return}
-  if(!$('#muMenu').hidden){$('#muMenu').hidden=true;return}
   if(mu.classList.contains('rp-open')){mu.classList.remove('rp-open');return}
   closeMu();
 });
-addEventListener('click',e=>{if(!$('#muMenu').hidden&&!e.target.closest('.mu-meW'))$('#muMenu').hidden=true});
 addEventListener('keydown',e=>{
-  if(!mu.classList.contains('open')||modal.classList.contains('open')||!muGate.hidden)return;
+  if(!mu.classList.contains('open')||modal.classList.contains('open'))return;
   if(e.code==='Space'&&!/^(INPUT|TEXTAREA|BUTTON|SELECT)$/.test(document.activeElement.tagName)&&!document.activeElement.matches('[role=button],[role=link]')){e.preventDefault();togglePlay()}
 });
 MUX.mascots=muMascots;
 MUX.state=()=>MU;
 })();
-
 /* page */
 $$('[data-soon]').forEach(b=>b.addEventListener('click',()=>toast(`${b.dataset.soon} comes after the foundation is solid.`)));
 function hop(){hero.classList.remove('hop');void hero.offsetWidth;hero.classList.add('hop')}
