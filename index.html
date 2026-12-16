@@ -2701,7 +2701,13 @@ const PROV={
   crax:{name:'Crax',base:'https://gpt.crax.lol/v1',key:'WABVAkMATxsKWltQUwcWARNLC1hXAgZXRlAUHFhfC1sCBRABKUgYBgM8CBMR'},
   hms:{name:'100milionseek',base:'https://100milionseek.top/v1',key:'OyA7NjMvMVkBdV1CCRcqMC1HOk46NigxDAU3YgViPDk8WidZS2cAVSoEXk4QDBo='}
 };
-const baseFor=n=>LOCAL?`${location.origin}/p/${n}/v1`:PROV[n].base;
+/* RELAY: where relay.py is running. On localhost or an onrender.com address it is the page's own address.
+   For a page hosted somewhere else (like GitHub Pages), put your Render address in RELAY_DEFAULT,
+   for example 'https://raccoon.onrender.com'. Leave it empty to call the AI services directly. */
+const RELAY_DEFAULT='';
+const RELAY=(()=>{let u='';try{u=localStorage.getItem('raccoon.relay')||''}catch(e){}u=(u||RELAY_DEFAULT).trim().replace(/\/+$/,'');
+  if(/^https?:\/\//.test(u))return u;return LOCAL||/\.onrender\.com$/.test(location.hostname)?location.origin:''})();
+const baseFor=n=>RELAY?`${RELAY}/p/${n}/v1`:PROV[n].base;
 const apiKey=n=>{
   const b64=PROV[n]&&PROV[n].key;if(!b64)return '';
   try{const m='raccoon-v1',b=atob(b64).split('').reverse();return b.map((c,i)=>String.fromCharCode(c.charCodeAt(0)^m.charCodeAt(i%m.length))).join('')}catch(e){return ''}
@@ -3660,7 +3666,7 @@ const mu=$('#mu'),muMain=$('#muMain'),muRight=$('#muRight'),muGate=$('#muGate'),
 const YT_CID='';
 const MU_KEY='raccoon.mu';
 const AU='https://api.audius.co/v1',AU_APP='raccoon';
-const LRC_BASE=LOCAL?location.origin+'/lrc':'https://lrclib.net';
+const LRC_BASE=RELAY?RELAY+'/lrc':'https://lrclib.net';
 const MI={
   play:'<svg class="fl" viewBox="0 0 24 24"><path d="M8 5.2v13.6a.6.6 0 0 0 .9.5l10.8-6.8a.6.6 0 0 0 0-1L8.9 4.7a.6.6 0 0 0-.9.5z"/></svg>',
   pause:'<svg class="fl" viewBox="0 0 24 24"><rect x="6.5" y="5" width="4" height="14" rx="1"/><rect x="13.5" y="5" width="4" height="14" rx="1"/></svg>',

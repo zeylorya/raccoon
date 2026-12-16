@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: raccoon
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python relay.py
+    healthCheckPath: /healthz
+    envVars:
+      - key: ALLOW_ORIGINS
+        value: https://zeylorya.github.io
+      - key: KEY_CRAX
+        sync: false
+      - key: KEY_HMS
+        sync: false
