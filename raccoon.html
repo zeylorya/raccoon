@@ -2730,16 +2730,31 @@ function md(src){
 }
 
 /* --- providers --- */
+const slugId=n=>String(n||'').toLowerCase().trim().replace(/[^a-z0-9.]+/g,'-').replace(/^-+|-+$/g,'');
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 async function* streamRemote(model,msgs,signal){
   const api=model.api||'crax';
   const headers={'Content-Type':'application/json'},k=apiKey(api);if(k)headers.Authorization='Bearer '+k;
-  let r;
-  try{r=await fetch(baseFor(api)+'/chat/completions',{method:'POST',headers,body:JSON.stringify({model:model.via||model.name,messages:msgs,stream:true}),signal})}
-  catch(e){if(e&&e.name==='AbortError')throw e;throw new Error('Could not reach the AI service. If this keeps happening, the browser may be blocking the request.')}
+  /* the picker's names have to be matched to the service's real ids first, so wait for that instead of guessing */
+  if(!model.via&&api==='crax')await Promise.race([loadCatalog(true),sleep(12000)]);
+  const tried=[];let r,msg='';
+  for(let attempt=0;attempt<3;attempt++){
+    const id=model.via||(attempt===1?slugId(model.name):model.name);
+    if(tried.includes(id))continue;tried.push(id);
+    try{r=await fetch(baseFor(api)+'/chat/completions',{method:'POST',headers,body:JSON.stringify({model:id,messages:msgs,stream:true}),signal})}
+    catch(e){if(e&&e.name==='AbortError')throw e;throw new Error('Could not reach the AI service. If it was idle it may be waking up, so try again in a few seconds.')}
+    if(r.ok)break;
+    msg='';try{const j=await r.json();msg=(j.error&&(j.error.message||j.error))||j.message||''}catch(e){}
+    msg=typeof msg==='string'?msg:'';
+    const badModel=(r.status===400||r.status===404)&&/model/i.test(msg);
+    if(!badModel)break;
+    /* unknown model: refresh the service's model list once and try again with the real id */
+    if(attempt===0&&api==='crax'){catalogTried=false;catP=null;await Promise.race([loadCatalog(true),sleep(20000)])}
+  }
   if(!r.ok){
-    let msg='';try{const j=await r.json();msg=(j.error&&(j.error.message||j.error))||j.message||''}catch(e){}
     if(r.status===429)throw new Error('Too many requests right now. Wait a few seconds and try again.');
-    throw new Error(`The AI service returned an error (${r.status}).${typeof msg==='string'&&msg?' '+msg:''}`);
+    if((r.status===400||r.status===404)&&/model/i.test(msg))throw new Error('This model is not available right now. Pick another one from the model list and try again.');
+    throw new Error(`The AI service returned an error (${r.status}).${msg?' '+msg:''}`);
   }
   const rd=r.body.getReader(),dec=new TextDecoder();let buf='';
   for(;;){
@@ -2756,19 +2771,23 @@ async function* streamRemote(model,msgs,signal){
 }
 /* match the picker's models to the service's real model ids */
 const norm=x=>String(x||'').toLowerCase().replace(/[^a-z0-9]/g,'');
-let catalogTried=false;
-async function loadCatalog(){
-  if(catalogTried)return;catalogTried=true;
-  try{
-    const k=apiKey('crax');const r=await fetch(baseFor('crax')+'/models',{headers:k?{Authorization:'Bearer '+k}:{}});
-    if(!r.ok)return;const j=await r.json();const list=Array.isArray(j)?j:(j.data||[]);
-    for(const m of MODELS){
-      if(m.via||(m.api||'crax')!=='crax')continue;const n=norm(m.name);
-      const hit=list.find(x=>norm(x.id)===n||norm(x.name)===n)||list.find(x=>n.length>5&&norm(x.id).includes(n));
-      if(hit)m.via=hit.id;
-    }
-    renderAbout();
-  }catch(e){catalogTried=false}
+let catalogTried=false,catP=null;
+function loadCatalog(){
+  if(catP)return catP;
+  catalogTried=true;
+  catP=(async()=>{
+    try{
+      const k=apiKey('crax');const r=await fetch(baseFor('crax')+'/models',{headers:k?{Authorization:'Bearer '+k}:{}});
+      if(!r.ok){catP=null;return}const j=await r.json();const list=Array.isArray(j)?j:(j.data||[]);
+      for(const m of MODELS){
+        if(m.via||(m.api||'crax')!=='crax')continue;const n=norm(m.name);
+        const hit=list.find(x=>norm(x.id)===n||norm(x.name)===n)||list.find(x=>n.length>5&&norm(x.id).includes(n));
+        if(hit)m.via=hit.id;
+      }
+      renderAbout();
+    }catch(e){catP=null}
+  })();
+  return catP;
 }
 const sysPrompt=m=>{
   const who=m.via
@@ -3071,16 +3090,14 @@ async function startShare(from){
   const md_=(from==='mini'&&mw&&mw.win.navigator&&mw.win.navigator.mediaDevices&&mw.win.navigator.mediaDevices.getDisplayMedia)?mw.win.navigator.mediaDevices:navigator.mediaDevices;
   if(!md_||!md_.getDisplayMedia){toast('This browser can’t share your screen.');return}
   try{
-    /* tabs only, so the mini chat window can never end up in a capture */
-    const st=await md_.getDisplayMedia({video:{displaySurface:'browser',frameRate:{ideal:5,max:10}},audio:false,
-      preferCurrentTab:false,selfBrowserSurface:'include',surfaceSwitching:'include',monitorTypeSurfaces:'exclude',systemAudio:'exclude'});
+    const st=await md_.getDisplayMedia({video:{frameRate:{ideal:5,max:10}},audio:false,
+      preferCurrentTab:false,selfBrowserSurface:'include',surfaceSwitching:'include',systemAudio:'exclude'});
     const tr=st.getVideoTracks()[0],ds=tr&&tr.getSettings&&tr.getSettings().displaySurface;
-    if(ds&&ds!=='browser'){st.getTracks().forEach(t=>t.stop());toast('Pick a browser tab, not a window or screen. That keeps the mini chat out of your screenshots.');return}
     scrStream=st;scrVid=document.createElement('video');scrVid.muted=true;scrVid.playsInline=true;scrVid.style.cssText='position:fixed;left:-9999px;top:0;width:2px;height:2px;opacity:0;pointer-events:none';
     scrVid.srcObject=st;document.body.appendChild(scrVid);await scrVid.play().catch(()=>{});
     tr.onended=()=>{if(scrStream===st)stopShare()};
     syncBar();
-    toast(mw?'Sharing that tab. Press Capture in the mini chat to send what you see.':'Sharing that tab. Open the mini chat so you can capture from any page.');
+    toast(ds==='browser'?(mw?'Sharing that tab. Press Capture in the mini chat to send what you see.':'Sharing that tab. Open the mini chat so you can capture from any page.'):(mw?'Sharing your '+(ds==='monitor'?'screen':'window')+'. Press Capture in the mini chat. Tip: share a browser tab to keep the mini chat out of the picture.':'Sharing your '+(ds==='monitor'?'screen':'window')+'. Open the mini chat so you can capture from any page.'));
   }catch(e){
     scrStream=null;syncBar();
     if(e&&e.name==='InvalidStateError')toast('Press the share button once more to pick a tab.');
@@ -3090,7 +3107,12 @@ async function startShare(from){
 async function capture(){
   if(!scrStream||!scrVid)return;
   if(!scrVid.videoWidth){toast('The screen is not ready yet. Try again.');return}
+  const hid=[];
   try{
+    /* keep this page's own floating chat and capture bar out of the picture */
+    [mw&&mw.float,capBar].forEach(el=>{if(el&&el.style.visibility!=='hidden'){hid.push([el,el.style.visibility]);el.style.visibility='hidden'}});
+    if(hid.length)await new Promise(r=>setTimeout(r,320));
+
     const w=scrVid.videoWidth,h=scrVid.videoHeight,r=Math.min(1,1600/Math.max(w,h));
     const c=document.createElement('canvas');c.width=Math.round(w*r);c.height=Math.round(h*r);
     const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(scrVid,0,0,c.width,c.height);
@@ -3100,6 +3122,7 @@ async function capture(){
     else{renderPend();setTimeout(()=>aiIn.focus({preventScroll:true}),30)}
     toast(curModel().vis?'Captured. Add a question and send.':'Captured. '+curModel().name+' can’t see images, so pick a different model.');
   }catch(e){toast('Could not capture the screen.')}
+  finally{hid.forEach(([el,v])=>{el.style.visibility=v})}
 }
 aiShare.addEventListener('click',()=>{if(scrStream){stopShare();return}if(!mw)openMini().catch(()=>{});startShare()});
 aiMiniBtn.addEventListener('click',()=>{mw?closeMini():openMini()});
