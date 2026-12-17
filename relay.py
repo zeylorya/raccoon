@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Raccoon relay. Standard library only.
+"""Lunyx relay. Standard library only.
 
 Locally:   python relay.py   then open http://127.0.0.1:8787
 On Render: it serves the page and forwards AI requests, so the browser never
@@ -8,12 +8,14 @@ On Render: it serves the page and forwards AI requests, so the browser never
 Environment variables (all optional):
     PORT           default 8787 (Render sets this for you)
     ALLOW_ORIGINS  comma-separated sites allowed to use this relay from another
-                   address, default https://zeylorya.github.io
+                   address, default https://zeylorya.github.io (pages opened
+                   from a local file are always allowed)
     KEY_CRAX       Crax API key kept on the server. When set, the page's own key is ignored.
     KEY_HMS        100milionseek API key kept on the server, same rule.
     RATE_PER_MIN   AI requests allowed per visitor per minute, default 40
 Stop it with Ctrl+C.
 """
+import gzip
 import json
 import os
 import re
@@ -33,9 +35,11 @@ SERVER_KEYS = {"crax": os.environ.get("KEY_CRAX", "").strip(), "hms": os.environ
 PORT = int(os.environ.get("PORT", "8787"))
 HOST = "0.0.0.0" if (os.environ.get("RENDER") or os.environ.get("HOST_ALL")) else "127.0.0.1"
 ALLOW = {o.strip().rstrip("/") for o in os.environ.get("ALLOW_ORIGINS", "https://zeylorya.github.io").split(",") if o.strip()}
+# "null" is what a browser sends when the page is opened straight from a file, so a downloaded lunyx.html works too.
+ALLOW.add("null")
 RATE = int(os.environ.get("RATE_PER_MIN", "40"))
 HERE = os.path.dirname(os.path.abspath(__file__))
-PAGES = [os.path.join(HERE, "index.html"), os.path.join(HERE, "raccoon.html")]
+PAGES = [os.path.join(HERE, "index.html"), os.path.join(HERE, "lunyx.html")]
 ROUTE = re.compile(r"^/p/(crax|hms)(/v1/(?:chat/completions|models))$")
 LRC = re.compile(r"^/lrc(/api/(?:get|search))$")
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"
@@ -59,8 +63,11 @@ def too_many(ip):
     return False
 
 
+PAGE_CACHE = {}
+
+
 class Handler(BaseHTTPRequestHandler):
-    server_version = "RaccoonRelay"
+    server_version = "LunyxRelay"
 
     def log_message(self, fmt, *args):
         print("%s  %s" % (self.command, self.path))
@@ -93,6 +100,42 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    def _page(self):
+        """Serve the page compressed and cached, since it is one big file."""
+        for p in PAGES:
+            try:
+                st = os.stat(p)
+            except OSError:
+                continue
+            key = (p, st.st_mtime_ns, st.st_size)
+            hit = PAGE_CACHE.get("v")
+            if not hit or hit[0] != key:
+                with open(p, "rb") as f:
+                    raw = f.read()
+                hit = (key, raw, gzip.compress(raw, 9), '"%x-%x"' % (st.st_mtime_ns, st.st_size))
+                PAGE_CACHE["v"] = hit
+            _, raw, gz, etag = hit
+            if self.headers.get("If-None-Match") == etag:
+                self.send_response(304)
+                self.send_header("ETag", etag)
+                self.end_headers()
+                return
+            use_gz = "gzip" in (self.headers.get("Accept-Encoding") or "")
+            body = gz if use_gz else raw
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(body)))
+            self.send_header("ETag", etag)
+            self.send_header("Cache-Control", "no-cache")
+            self.send_header("Vary", "Accept-Encoding")
+            if use_gz:
+                self.send_header("Content-Encoding", "gzip")
+            self._cors()
+            self.end_headers()
+            self.wfile.write(body)
+            return
+        return self._send(404, b"index.html or lunyx.html must be in the same folder as relay.py")
+
     def do_OPTIONS(self):
         if not self._origin_ok():
             return self._send(403, b"origin not allowed")
@@ -108,14 +151,8 @@ class Handler(BaseHTTPRequestHandler):
         path = self.path.split("?")[0]
         if path == "/healthz":
             return self._send(200, b"ok")
-        if path in ("/", "/index.html", "/raccoon.html"):
-            for p in PAGES:
-                try:
-                    with open(p, "rb") as f:
-                        return self._send(200, f.read(), "text/html; charset=utf-8")
-                except OSError:
-                    continue
-            return self._send(404, b"index.html or raccoon.html must be in the same folder as relay.py")
+        if path in ("/", "/index.html", "/lunyx.html"):
+            return self._page()
         l = LRC.match(path)
         if l:
             if not self._origin_ok():
@@ -139,7 +176,7 @@ class Handler(BaseHTTPRequestHandler):
     def _lyrics(self, p):
         q = self.path.split("?", 1)[1] if "?" in self.path else ""
         req = urllib.request.Request("https://lrclib.net" + p + "?" + q,
-                                     headers={"User-Agent": "RaccoonMusic/1 (start page)"})
+                                     headers={"User-Agent": "LunyxMusic/1 (start page)"})
         try:
             with urllib.request.urlopen(req, timeout=20) as r:
                 self._send(r.status, r.read(), "application/json")
@@ -193,7 +230,7 @@ class Handler(BaseHTTPRequestHandler):
 
 if __name__ == "__main__":
     if not any(os.path.exists(p) for p in PAGES):
-        print("Put raccoon.html (or index.html) in the same folder as relay.py:", HERE)
+        print("Put lunyx.html (or index.html) in the same folder as relay.py:", HERE)
     shown = "127.0.0.1" if HOST == "127.0.0.1" else "0.0.0.0"
-    print("Raccoon is running at http://%s:%d  (Ctrl+C to stop)" % (shown, PORT))
+    print("Lunyx is running at http://%s:%d  (Ctrl+C to stop)" % (shown, PORT))
     ThreadingHTTPServer((HOST, PORT), Handler).serve_forever()
